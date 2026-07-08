@@ -155,7 +155,7 @@ See [deployment.md](deployment.md) for full environment setup and Docker configu
 ## Project Structure
 
 ```
-pwe/
+src/
 ├── backend/              # Express API server
 │   ├── src/
 │   │   ├── routes/       # API route definitions

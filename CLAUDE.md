@@ -6,48 +6,87 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repository contains the **PWE (Organization Management Platform)** project — a multi-tenant SaaS for managing organizations, members, events, registrations, attendance, and payments in Myanmar.
 
-- **Project documentation and specs**: `src/` (all PWE project files)
-- **CI/CD workflows**: `.github/workflows/` (ci.yml, security.yml)
+**Current status**: Documentation phase. Project specs live in `docs/pwe/`, Claude agent/skill configs in `src/.claude/`. Application code has not been scaffolded yet.
 
-## Project Structure
+- **Project specs and docs**: `docs/pwe/` (Feature-spec, architecture, API design, database schema, tech stack)
+- **Claude config**: `src/.claude/` (agents, skills, rules for scaffolding)
+- **CI/CD workflows**: `.github/workflows/` (ci.yml, security.yml)
+- **Team agreements**: `working-agreement.md`, `docs/decisions/`
+
+## Repository Structure
+
+```
+├── docs/
+│   ├── pwe/                      # PWE project specs and documentation
+│   │   ├── Feature-spec.md       # 7 features, user stories, acceptance criteria
+│   │   ├── architecture.md       # System architecture, container layout, multi-tenancy
+│   │   ├── api-design.md         # REST API endpoint reference (base: /api/v1)
+│   │   ├── database-schema.md    # PostgreSQL schema with ER diagrams
+│   │   ├── tech-stack.md         # Technology choices with rationale
+│   │   ├── deployment.md         # Deployment strategy (Linode)
+│   │   ├── dev-deployment.md     # Dev/prod environment setup
+│   │   ├── security.md           # Security model
+│   │   └── pwe-pre-production.txt
+│   ├── ARCHITECTURE.md           # Team architecture doc (template)
+│   └── decisions/                # Architecture Decision Records
+├── src/                          # Claude Code config + future app code
+│   ├── .claude/                  # Claude Code configuration
+│   │   ├── agents/               # Specialized subagents
+│   │   │   ├── backend-api.md    # Backend API development
+│   │   │   ├── database.md       # Database/Prisma work
+│   │   │   ├── frontend.md       # React frontend development
+│   │   │   └── devops.md         # Docker, CI/CD, deployment
+│   │   ├── skills/               # Scaffolding skills
+│   │   │   ├── scaffold-api.md   # Add API endpoints
+│   │   │   ├── scaffold-feature.md # Scaffold new features
+│   │   │   └── scaffold-model.md # Add database models
+│   │   └── rules/
+│   │       └── project-workflow.md # Workflow rules
+│   └── README.md                 # src-level readme
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                # Lint, typecheck, test, build
+│       └── security.yml          # Gitleaks + Semgrep (advisory)
+├── working-agreement.md          # Team practices (GitHub Flow, roles)
+├── SETUP.md                      # Initial setup checklist
+└── .env.example                  # Environment variable template
+```
+
+### Target Application Structure (not yet scaffolded)
 
 ```
 src/
-├── apps/
-│   ├── backend/          # Express.js + TypeScript API
-│   │   ├── src/
-│   │   │   ├── config/       # env, database, auth config
-│   │   │   ├── middleware/    # auth, error, tenant, validation
-│   │   │   ├── modules/      # feature modules (org, member, event, etc.)
-│   │   │   │   └── <feature>/
-│   │   │   │       ├── <feature>.routes.ts
-│   │   │   │       ├── <feature>.controller.ts
-│   │   │   │       ├── <feature>.service.ts
-│   │   │   │       ├── <feature>.validation.ts
-│   │   │   │       └── __tests__/
-│   │   │   ├── prisma/       # client instance, middleware
-│   │   │   ├── utils/        # shared helpers
-│   │   │   └── index.ts      # entry point
-│   │   ├── prisma/
-│   │   │   ├── schema.prisma
-│   │   │   └── seed.ts
-│   │   └── Dockerfile
-│   └── frontend/         # React 19 + Vite + Tailwind
-│       ├── src/
-│       │   ├── components/   # shared UI components
-│       │   ├── features/     # feature-specific components/hooks
-│       │   │   └── <feature>/
-│       │   ├── hooks/        # shared custom hooks
-│       │   ├── lib/          # axios instance, utils
-│       │   ├── pages/        # route-level components
-│       │   ├── App.tsx
-│       │   └── main.tsx
-│       ├── tailwind.config.js
-│       ├── vite.config.ts
-│       └── Dockerfile
-├── docker-compose.yml
-├── Feature-spec.md
-└── tech-stack.md
+├── backend/          # Express.js + TypeScript API
+│   ├── src/
+│   │   ├── config/       # env, database, auth config
+│   │   ├── middleware/    # auth, error, tenant, validation
+│   │   ├── modules/      # feature modules (org, member, event, etc.)
+│   │   │   └── <feature>/
+│   │   │       ├── <feature>.routes.ts
+│   │   │       ├── <feature>.controller.ts
+│   │   │       ├── <feature>.service.ts
+│   │   │       ├── <feature>.validation.ts
+│   │   │       └── __tests__/
+│   │   ├── prisma/       # client instance, middleware
+│   │   ├── utils/        # shared helpers
+│   │   └── index.ts      # entry point
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   └── Dockerfile
+└── frontend/         # React 19 + Vite + Tailwind
+    ├── src/
+    │   ├── components/   # shared UI components
+    │   ├── features/     # feature-specific components/hooks
+    │   │   └── <feature>/
+    │   ├── hooks/        # shared custom hooks
+    │   ├── lib/          # axios instance, utils
+    │   ├── pages/        # route-level components
+    │   ├── App.tsx
+    │   └── main.tsx
+    ├── tailwind.config.js
+    ├── vite.config.ts
+    └── Dockerfile
 ```
 
 ## Tech Stack
@@ -63,6 +102,8 @@ src/
 - **Containerization**: Docker + Docker Compose
 
 ## Key Commands
+
+> Note: These commands apply once the application code has been scaffolded. Currently no application code exists.
 
 ```bash
 # Start dev environment

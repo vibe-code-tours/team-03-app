@@ -2,45 +2,63 @@
 
 Multi-tenant SaaS for managing organizations, members, events, registrations, attendance, and payments in Myanmar.
 
-## Project Structure
+**Current status**: Documentation phase. Project specs are in `docs/pwe/` (at the repo root). This directory contains Claude agent/skill configs. Application code has not been scaffolded yet — use the scaffold skills in `.claude/skills/` to generate it.
+
+## Current Structure
 
 ```
-pwe/
-├── apps/
-│   ├── backend/          # Express.js + TypeScript API
-│   │   ├── src/
-│   │   │   ├── config/       # env, database, auth config
-│   │   │   ├── middleware/    # auth, error, tenant, validation
-│   │   │   ├── modules/      # feature modules (org, member, event, etc.)
-│   │   │   │   └── <feature>/
-│   │   │   │       ├── <feature>.routes.ts
-│   │   │   │       ├── <feature>.controller.ts
-│   │   │   │       ├── <feature>.service.ts
-│   │   │   │       ├── <feature>.validation.ts
-│   │   │   │       └── __tests__/
-│   │   │   ├── prisma/       # client instance, middleware
-│   │   │   ├── utils/        # shared helpers
-│   │   │   └── index.ts      # entry point
-│   │   ├── prisma/
-│   │   │   ├── schema.prisma
-│   │   │   └── seed.ts
-│   │   └── Dockerfile
-│   └── frontend/         # React 19 + Vite + Tailwind
-│       ├── src/
-│       │   ├── components/   # shared UI components
-│       │   ├── features/     # feature-specific components/hooks
-│       │   │   └── <feature>/
-│       │   ├── hooks/        # shared custom hooks
-│       │   ├── lib/          # axios instance, utils
-│       │   ├── pages/        # route-level components
-│       │   ├── App.tsx
-│       │   └── main.tsx
-│       ├── tailwind.config.js
-│       ├── vite.config.ts
-│       └── Dockerfile
-├── docker-compose.yml
-├── Feature-spec.md
-└── tech-stack.md
+src/
+├── README.md                 # Project overview
+├── .gitignore                # Ignores node_modules, .env, dist, coverage
+└── .claude/                  # Claude Code configuration
+    ├── agents/               # Specialized subagents
+    │   ├── backend-api.md    # Backend API development (Express, Prisma, JWT)
+    │   ├── database.md       # Database/Prisma work (schema, migrations, RLS)
+    │   ├── frontend.md       # React frontend development (Vite, Tailwind, Formik)
+    │   └── devops.md         # Docker, CI/CD, deployment, Nginx
+    ├── skills/               # Scaffolding skills
+    │   ├── scaffold-api.md   # Add API endpoints (routes → controller → service → validation)
+    │   ├── scaffold-feature.md # Scaffold full feature modules
+    │   └── scaffold-model.md # Add database models and migrations
+    └── rules/
+        └── project-workflow.md # Workflow rules (read specs before impl, update docs after)
+```
+
+### Target Application Structure (to be scaffolded)
+
+```
+src/
+├── backend/          # Express.js + TypeScript API
+│   ├── src/
+│   │   ├── config/       # env, database, auth config
+│   │   ├── middleware/    # auth, error, tenant, validation
+│   │   ├── modules/      # feature modules (org, member, event, etc.)
+│   │   │   └── <feature>/
+│   │   │       ├── <feature>.routes.ts
+│   │   │       ├── <feature>.controller.ts
+│   │   │       ├── <feature>.service.ts
+│   │   │       ├── <feature>.validation.ts
+│   │   │       └── __tests__/
+│   │   ├── prisma/       # client instance, middleware
+│   │   ├── utils/        # shared helpers
+│   │   └── index.ts      # entry point
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   └── Dockerfile
+└── frontend/         # React 19 + Vite + Tailwind
+    ├── src/
+    │   ├── components/   # shared UI components
+    │   ├── features/     # feature-specific components/hooks
+    │   │   └── <feature>/
+    │   ├── hooks/        # shared custom hooks
+    │   ├── lib/          # axios instance, utils
+    │   ├── pages/        # route-level components
+    │   ├── App.tsx
+    │   └── main.tsx
+    ├── tailwind.config.js
+    ├── vite.config.ts
+    └── Dockerfile
 ```
 
 ## Tech Stack (Canonical)
@@ -88,7 +106,7 @@ pwe/
 - Always provide default values for new non-nullable columns
 
 ### Git
-- Branch from `develop`, PR back to `develop`
+- Branch from `main`, PR back to `main`
 - Commit messages: `feat:`, `fix:`, `chore:`, `docs:` prefix
 - Never commit `.env` files or `node_modules`
 
@@ -142,6 +160,8 @@ VITE_API_URL=http://localhost:3001/api/v1
 ```
 
 ## Quick Commands
+
+> Note: These commands apply once `apps/` has been scaffolded. Currently no application code exists.
 
 ```bash
 # Start dev environment

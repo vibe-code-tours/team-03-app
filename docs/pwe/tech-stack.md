@@ -18,7 +18,6 @@
 | Forms | Formik + Zod | — |
 | Containerization | Docker + Docker Compose | — |
 | CI/CD | GitHub Actions | — |
-| Hosting | Linode | — |
 | Reverse Proxy | Nginx | — |
 
 ---
@@ -116,10 +115,6 @@
 - **Pipeline**: Lint → Test → Build → Deploy
 - **Branch strategy**: `main` → production, `develop` → staging/test
 
-### Hosting: Linode (Akamai)
-- **Why**: Affordable, good Asia-Pacific presence, simple VPS model fits single-server MVP.
-- **Spec**: 4GB RAM, 2 CPU minimum for initial deployment.
-- **Alternatives**: AWS (too complex for MVP), DigitalOcean (similar but Linode has better APAC), Hetzner (cheaper but farther from Myanmar).
 
 ### Reverse Proxy: Nginx
 - **Why**: battle-tested, handles TLS termination, rate limiting, static file serving, gzip compression.
