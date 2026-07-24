@@ -62,7 +62,7 @@ This repo was created from the **Vibe Code Tours project starter**. It ships wit
 
 **First thing to do:** follow [`SETUP.md`](./SETUP.md) — a ~1-hour checklist to turn it all on.
 
-**Git rule:** branch → PR → 1 teammate review → merge. No push to `main`, no self-merge.
+**Git rule:** push, PR, and merge freely — no review gate. CI and security scans run as info only.
 
 > A green pipeline ≠ secure. Scanners catch leaked keys, known-CVE deps, and injection
 > patterns. They do **not** catch prompt-injection, over-scoped tokens, or hallucinated

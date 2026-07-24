@@ -15,11 +15,10 @@
 - Big choices (framework, DB, AI model, hosting) get a one-line ADR.
 
 ## Code & reviews
-- **GitHub Flow:** branch off `main` (`feat/…` / `fix/…`) → PR → **1 review from a
-  teammate (not the author)** → merge. **No direct push to `main`. No self-merge.**
-- Keep PRs small (< ~300 lines). Open a **Draft PR** early.
-- CI (`ci`) must be green. Never commit secrets or `.env`.
-- Pull `main` daily to avoid merge conflicts.
+- **Any contributor can push, PR, and merge freely** — no review gate required.
+- CI and security scans run automatically and report findings, but never block merges.
+- Keep changes focused and well-named. Open a **Draft PR** early if you want feedback.
+- Never commit secrets or `.env`. Pull `main` often to avoid merge conflicts.
 
 ## Roles (rotate weekly)
 - **Anchor** — owns the board + `main` health + unblocking. (this week: ____)
